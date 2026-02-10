@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": "dist/playing-cards/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.csr.html"      }
+    ]
+  }
+}

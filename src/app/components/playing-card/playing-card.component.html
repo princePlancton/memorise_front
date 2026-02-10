@@ -1,0 +1,104 @@
+@if(isMobile){
+<div class="card-container" (click)="flipCard()" [style.background-color]="memoTypeColor()">
+    <div class="card mobile">
+    @if (modeRecto) {
+    <div class="recto" id="inside">
+        <header>
+            <div class="left">
+                <div id="name">{{memo().name}}  </div>
+            </div>
+            <div class="right">
+                <div id="niveau">{{memo().niveau}}</div>
+                <div class="energy"></div>
+            </div>
+        </header>
+        <div id="content">
+            <div class="content">
+                <div>{{memo().question}}</div>
+            </div>
+        </div>
+    </div>
+    } @else {
+    <div class="verso" id="inside" [style.background-color]="memoTypeColor()">
+        <header>
+            <div class="left">
+                <div id="name">{{memo().name}}</div>
+            </div>
+            <div class="right">
+                <div id="niveau">{{memo().niveau}}</div>
+                <div class="energy"></div>
+            </div>
+        </header>
+        <div id="content">
+            <div class="content">
+                <div>{{memo().reponse}}</div>
+            </div>
+        </div>
+        <div class="card-down">
+            <mat-icon (click)="vote(-2)" fontIcon="sentiment_very_dissatisfied"></mat-icon>
+            <mat-icon (click)="vote(-1)" fontIcon="sentiment_dissatisfied"></mat-icon>
+            <mat-icon (click)="vote(0)" fontIcon="sentiment_neutral"></mat-icon>
+            <mat-icon (click)="vote(1)" fontIcon="sentiment_satisfied"></mat-icon>
+            <mat-icon (click)="vote(2)" fontIcon="sentiment_very_satisfied"></mat-icon>
+        </div>
+    </div>
+    }
+    </div>
+</div>
+
+}
+@else {
+<div class="card-container" (click)="flipCard()" [style.background-color]="memoTypeColor()">
+    <div class="card">
+        @if(modeRecto) {
+        <div class="recto">
+            <div class="card-inside">
+                <header>
+                    <div class="left">
+                        <div id="name">{{memo().name | customPipe}}</div>
+                    </div>
+                    <div class="right">
+                        <div id="niveau">{{memo().niveau}}</div>
+                        <div class="energy"></div>
+                        <mat-icon (click)="openCard()" fontIcon="edit"></mat-icon>
+                        <mat-icon (click)="deleteCard()" fontIcon="delete"></mat-icon>
+                    </div>
+                </header>
+                <div id="content">
+                    <div class="content">
+                        <div>{{memo().question}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        } @else {
+        <div class="verso">
+            <div class="card-inside">
+                <header>
+                    <div class="left">
+                        <div id="name">{{memo().name}}</div>
+                    </div>
+                    <div class="right">
+                        <div id="niveau">{{memo().niveau}}</div>
+                        <div class="energy"></div>
+                    </div>
+                </header>
+                <div id="content">
+                    <div class="content">
+                        <div>{{memo().reponse}}</div>
+                    </div>
+                </div>
+                <div class="card-down">
+                    <mat-icon (click)="vote(-2)" fontIcon="sentiment_very_dissatisfied"></mat-icon>
+                    <mat-icon (click)="vote(-1)" fontIcon="sentiment_dissatisfied"></mat-icon>
+                    <mat-icon (click)="vote(0)" fontIcon="sentiment_neutral"></mat-icon>
+                    <mat-icon (click)="vote(1)" fontIcon="sentiment_satisfied"></mat-icon>
+                    <mat-icon (click)="vote(2)" fontIcon="sentiment_very_satisfied"></mat-icon>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>
+
+}

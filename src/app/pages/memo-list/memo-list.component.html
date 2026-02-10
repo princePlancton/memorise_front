@@ -1,0 +1,87 @@
+@if(isMobile) {
+@if (filteredMonsters().length != 0) {
+<div class="center-number">Cartes trouvées : {{filteredMonsters().length}}</div>
+} @else {
+<div>0 Cartes trouvées</div>
+}
+<div class="card-list card-list_mobile">
+    @for(memo of filteredMonsters() ; track memo.id) {
+    <app-playing-card (update)="updateList()" [memo]="memo"></app-playing-card>
+    } @empty {
+    <div class="center">No monster found</div>
+    }
+</div>
+}
+
+
+
+@if (!isMobile){
+<button class="center-add-button" mat-button (click)="changeMode()">Changer Mode</button>
+
+@if (isModeGraphique()) {
+@defer (on viewport) {
+<app-dashboard></app-dashboard>
+} @placeholder {
+<div></div>
+}
+} @else {
+
+<app-search-bar [(search)]="search"></app-search-bar>
+
+@if (filteredMonsters().length != 0) {
+<div class="center-number">Cartes trouvées : {{filteredMonsters().length}}</div>
+} @else {
+<div>0 Cartes trouvées</div>
+}
+<div class="center-add">
+    <button class="center-add-button" mat-button (click)="addMonster()">Ajouter Carte</button>
+</div>
+
+<div class="center-tabs">
+    <div class="center-tabs-button" mat-button (click)="activeTab = 'informatique'">Informatique</div>
+    <div class="center-tabs-button" mat-button (click)="activeTab = 'Anglais'">Anglais</div>
+    <div class="center-tabs-button" mat-button (click)="activeTab = 'General'">Général</div>
+    <div class="center-tabs-button" mat-button (click)="activeTab = 'Espagnol'">Espagnol</div>
+    <div class="center-tabs-button" mat-button (click)="activeTab = 'toDefine'">A Définir</div>
+</div>
+
+<div class="card-list">
+    @if(activeTab === 'informatique') {
+    @for(memo of filteredMonsters() ; track memo.id) {
+    <app-playing-card (deleteCardById)="deleteCardById($event)" (update)="updateList()" [memo]="memo"></app-playing-card>
+    } @empty {
+    <div class="center">No monster found</div>
+    }
+    }
+
+    @if(activeTab === 'toDefine') {
+    @for(memo of filteredMonstersToDefine() ; track memo.id) {
+    <app-playing-card (deleteCardById)="deleteCardById($event)" (update)="updateList()" [memo]="memo"></app-playing-card>
+    } @empty {
+    <div class="center">No monster found</div>
+    }
+    }
+    @if(activeTab === 'anglais') {
+    @for(memo of filteredMonstersToDefine() ; track memo.id) {
+    <app-playing-card (deleteCardById)="deleteCardById($event)" (update)="updateList()" [memo]="memo"></app-playing-card>
+    } @empty {
+    <div class="center">No monster found</div>
+    }
+    }
+        @if(activeTab === 'espagnol') {
+    @for(memo of filteredMonstersToDefine() ; track memo.id) {
+    <app-playing-card (deleteCardById)="deleteCardById($event)" (update)="updateList()" [memo]="memo"></app-playing-card>
+    } @empty {
+    <div class="center">No monster found</div>
+    }
+    }
+        @if(activeTab === 'general') {
+    @for(memo of filteredMonstersToDefine() ; track memo.id) {
+    <app-playing-card (deleteCardById)="deleteCardById($event)" (update)="updateList()" [memo]="memo"></app-playing-card>
+    } @empty {
+    <div class="center">No monster found</div>
+    }
+    }
+</div>
+}
+}

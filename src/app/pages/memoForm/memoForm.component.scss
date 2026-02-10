@@ -1,0 +1,36 @@
+form {
+    max-width: 500px;
+    margin: 20px;
+    padding: 20px;
+    background-color: rgb(104, 153, 153);
+    border-radius: 10px;
+}
+
+mat-form-field {
+    width: 100%;
+    textarea {
+        height: 120px;
+    }
+}
+
+.main, .preview {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.preview {
+    width: 300px;
+    margin: 20px;
+}
+
+.main {
+    width: calc(100% - 340px);
+}
+
+.down {
+    display: flex;
+    .delete {
+        margin-left: auto;
+    }
+}
+

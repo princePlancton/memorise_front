@@ -1,0 +1,52 @@
+<div class="preview">
+    <app-playing-card [memo]="memo"></app-playing-card>
+</div>
+<div class="main">
+    <form [formGroup] = "formGroup" (submit)="onSubmit($event)">
+        <mat-form-field>
+            <mat-label for="type">Choisir la catégorie</mat-label>
+            <mat-select id="type" name="type" formControlName="type">
+                @for(type of monsterTypes; track type) {
+                    <mat-option [value]="type">{{type}}</mat-option>
+                }
+            </mat-select>
+          </mat-form-field>
+        <mat-form-field>
+            <mat-label for="niveau">Niveau</mat-label>
+            <input matInput id="niveau" name="niveau" type="number" formControlName = "niveau">
+            @if(isFieldValid('niveau')) {
+                @if(formGroup.get('niveau')?.hasError('required')) {
+                    <mat-error class="error">Cette valeur est obligatoire</mat-error>
+                }
+                @if(formGroup.get('niveau')?.hasError('max')) {
+                    <mat-error class="error">La valeur ne peut pas dépasser 20</mat-error>
+                }
+                @if(formGroup.get('niveau')?.hasError('min')) {
+                    <mat-error class="error">La valeur doit être positive </mat-error>
+                }
+            }
+        
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label for="question">Question</mat-label>
+            <input matInput id="question" placeholder="question" value="" formControlName = "question">
+            @if(isFieldValid('question')) {
+                <mat-error>Cette valeur est obligatoire</mat-error>
+            }
+        </mat-form-field>
+    
+        <mat-form-field>
+            <mat-label>Réponse</mat-label>
+            <textarea matInput id="reponse" name="reponse" type="text" formControlName = "reponse"></textarea>
+            @if(isFieldValid('reponse')) {
+                <mat-error>Cette valeur est obligatoire</mat-error>
+            }
+        </mat-form-field>
+
+        <div class="down">
+            <button mat-button (click)="back()">Retour</button>
+            <button mat-flat-button type="submit" [disabled]="formGroup.invalid">Sauvegarder</button>
+            <button class="delete" mat-button (click)="delete()">Supprimer</button>
+        </div>
+    </form>
+</div>

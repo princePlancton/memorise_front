@@ -1,0 +1,57 @@
+h1 {
+  background-color: black;
+  color: white;
+}
+
+.card-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  .card-list_mobile {
+    gap: 5px;
+  }
+}
+
+.center-number {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.center-add {
+  margin-top: 20px;
+  padding-bottom: 20px;
+  text-align: center;
+
+  .center-add-button {
+    background-color: #1b3c88;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 16px;
+    box-shadow: 0 4px 10px #00000033;
+    transition: 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+      background-color: #606f94;
+    }
+  }
+}
+
+.center-tabs {
+  display: flex;
+  .center-tabs-button {
+    margin: 15px;
+    color: rgba(255, 255, 255, 0.514);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+  }
+}

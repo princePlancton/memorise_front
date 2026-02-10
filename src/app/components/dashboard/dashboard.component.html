@@ -1,0 +1,21 @@
+<p>Nombre de Cartes : {{cartes}}</p>
+<p>Total de point : {{TotalPoints}}</p>
+<p>Moyenne de point par carte : {{pointParCarteMoyenne | number: '1.2-2'}}</p>
+<p>Carte 0 : {{carte0}}</p>
+<p>carte a revoir : {{carteArevoir}}</p>
+<p>Carte OK : {{carteOK}}</p>
+<p>carte Good: {{carteGood}}</p>
+<p>carte very Good: {{carteVeryGood}}</p>
+
+<div style="width: 600px; height: 400px;">
+  <canvas style="width: 600px; height: 400px;" baseChart
+    [data]="lineChartData"
+    [options]="lineChartOptions"
+    [type]="lineChartType">
+  </canvas>
+</div>
+
+
+
+
+
